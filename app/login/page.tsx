@@ -2,6 +2,7 @@ import Link from "next/link";
 import { BarChart2, CheckCircle2, WifiOff } from "lucide-react";
 import { BrandMark } from "@/components/atoms/brand-mark";
 import { AuthForm } from "@/components/molecules/auth-form";
+import { LegalFooterLinks } from "@/components/molecules/legal-footer-links";
 import {
   AuthFormError,
   AuthFormStatus,
@@ -131,6 +132,7 @@ function WelcomeScreen({ next }: { next: string }) {
         >
           Crear cuenta
         </Link>
+        <LegalFooterLinks />
       </div>
     </div>
   );

@@ -553,8 +553,9 @@ configures the local stack):
    **Application terms of service link** to `<app-url>/terminos`, with the
    production URL (`NEXT_PUBLIC_APP_URL`). If staging uses its own OAuth
    client, give it staging's URLs. Google's brand verification also checks
-   that the app's home page links to the privacy policy: the sign-up screen
-   and **Ajustes** do, but a public landing page must too.
+   that the app's home page links to the privacy policy: the welcome screen
+   of `/login` (where `/` sends a signed-out visitor) does, and so must a
+   public landing page if one becomes the home page.
 
 ### 9. After the deploy
 
@@ -596,8 +597,8 @@ configures the local stack):
 5. **Icons:** glance over the screens. lucide-react moved to 1.x, which may
    redraw some glyphs slightly.
 6. **Legal pages:** in a private window (signed out), `/terminos` and
-   `/privacidad` load with no redirect to `/login`, and **Crear cuenta**
-   links to both. On production, neither shows the "Borrador" notice.
+   `/privacidad` load with no redirect to `/login`, and both the welcome
+   screen of `/login` and **Crear cuenta** link to them. On production, neither shows the "Borrador" notice.
 
 ### 10. Acceptance (staging), then production
 
@@ -731,6 +732,8 @@ Right After Signing In** on installed production PWAs as well.
   count entered becomes the new starting point; left blank, the earlier count
   goes on, less everything sold since.
 
+- The first screen of `/login` has "Términos · Privacidad" links under its
+  buttons.
 - Sign-up shows "Al crear tu cuenta, con tu correo o con Google, aceptás los
   Términos y condiciones y la Política de privacidad", and **Ajustes** has a
   new **Legal** section with both pages. **Soporte** also lists the support

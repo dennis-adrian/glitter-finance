@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import PrivacyPage from "@/app/privacidad/page";
+import { LegalFooterLinks } from "@/components/molecules/legal-footer-links";
 import TermsPage from "@/app/terminos/page";
 import {
   isLegalPlaceholder,
@@ -78,4 +79,10 @@ test("every placeholder field is used by at least one legal page", () => {
     .filter(([, value]) => !html.includes(value))
     .map(([field]) => field);
   assert.deepEqual(unused, []);
+});
+
+test("the login welcome screen's footer links to both legal pages", () => {
+  const html = renderToStaticMarkup(LegalFooterLinks());
+  assert.match(html, /href="\/terminos"[^>]*>Términos</);
+  assert.match(html, /href="\/privacidad"[^>]*>Privacidad</);
 });
