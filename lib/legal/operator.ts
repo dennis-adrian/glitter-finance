@@ -10,17 +10,23 @@
 
 export const legalOperator = {
   /**
-   * TODO(owner): the legal name of whoever operates Billetera Ferial (a
-   * person or a company) and, if it applies, its tax id (NIT).
+   * Whoever operates Billetera Ferial. Productora Glitter has no NIT; add it
+   * here if it gets one. TODO(lawyer): confirm this name identifies the
+   * operator well enough without a registered company or NIT.
    */
-  legalName: "[NOMBRE LEGAL DEL OPERADOR Y NIT]",
-  /** TODO(owner): a postal address where the operator can be reached. */
-  postalAddress: "[DIRECCIÓN POSTAL DEL OPERADOR]",
+  legalName: "Productora Glitter",
   /**
-   * TODO(owner): the email address for legal and privacy requests. It can be
-   * the same as NEXT_PUBLIC_SUPPORT_EMAIL, but the pages do not assume so.
+   * Where the operator is based. There is no postal address yet, only the
+   * city, so the pages offer the email as the only contact. Add a street
+   * address here, and back to the terms' contact section, if one is needed.
    */
-  contactEmail: "[CORREO DE CONTACTO LEGAL Y DE PRIVACIDAD]",
+  domicile: "Santa Cruz de la Sierra, Bolivia",
+  /**
+   * The email address for legal and privacy requests, shown as a mailto
+   * link. It can differ from NEXT_PUBLIC_SUPPORT_EMAIL; the pages do not
+   * read that variable.
+   */
+  contactEmail: "soporte@productoraglitter.com",
   /**
    * TODO(lawyer): the law that governs the terms and the courts that settle
    * disputes, e.g. "las leyes del Estado Plurinacional de Bolivia" and a

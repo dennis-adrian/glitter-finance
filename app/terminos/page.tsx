@@ -44,7 +44,7 @@ export default function TermsPage() {
         </p>
         <p>
           Lo ofrece <Fill field="legalName" />, con domicilio en{" "}
-          <Fill field="postalAddress" /> (en estos términos, “nosotros”).
+          <Fill field="domicile" /> (en estos términos, “nosotros”).
         </p>
       </LegalSection>
 
@@ -210,7 +210,7 @@ export default function TermsPage() {
       <LegalSection id="contacto" title="13. Contacto">
         <p>
           Para consultas sobre estos términos, escribinos a{" "}
-          <Fill field="contactEmail" /> o a <Fill field="postalAddress" />.
+          <Fill field="contactEmail" />.
         </p>
       </LegalSection>
     </LegalPage>

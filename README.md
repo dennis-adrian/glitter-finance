@@ -149,9 +149,10 @@ values into the browser bundle, so a change needs a redeploy.
 
 **Legal pages:** `/terminos` and `/privacidad` are public, signed-out pages
 linked from the welcome screen of `/login`, the sign-up form and **Ajustes ›
-Legal**. The operator's details
-(legal name, address, contact, retention, governing law…) are placeholders in
-[`lib/legal/operator.ts`](lib/legal/operator.ts); while any is left, both pages
+Legal**. The operator's details live in
+[`lib/legal/operator.ts`](lib/legal/operator.ts). The name, city and contact
+email are filled in; retention, governing law and the rest are still
+placeholders, and while any is left, both pages
 show a draft notice. Fill them in, and have a lawyer review both texts, before
 a public launch. Keep the texts in step with the code when adding a provider or
 a new kind of data.

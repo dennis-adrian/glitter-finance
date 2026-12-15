@@ -113,7 +113,15 @@ export function LegalSection({
  */
 export function Fill({ field }: { field: LegalOperatorField }) {
   const value = legalOperator[field];
-  if (!isLegalPlaceholder(value)) return <>{value}</>;
+  if (!isLegalPlaceholder(value)) {
+    return field === "contactEmail" ? (
+      <a href={`mailto:${value}`} className={linkClassName}>
+        {value}
+      </a>
+    ) : (
+      <>{value}</>
+    );
+  }
   return (
     <mark className="rounded bg-[var(--amber-surface)] px-1 font-semibold text-[var(--amber)]">
       {value}

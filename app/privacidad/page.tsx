@@ -40,8 +40,8 @@ export default function PrivacyPage() {
       <LegalSection id="responsable" title="1. Quién es responsable">
         <p>
           El responsable de tus datos es <Fill field="legalName" />, con
-          domicilio en <Fill field="postalAddress" />. Para cualquier consulta
-          sobre esta política o sobre tus datos, escribinos a{" "}
+          domicilio en <Fill field="domicile" />. Para cualquier consulta sobre
+          esta política o sobre tus datos, escribinos a{" "}
           <Fill field="contactEmail" />.
         </p>
       </LegalSection>
