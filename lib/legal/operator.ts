@@ -54,13 +54,14 @@ export const legalOperator = {
   deletionRequest:
     "[CÓMO PEDIR EL ACCESO, LA CORRECCIÓN O LA ELIMINACIÓN DE TUS DATOS, O ELIMINAR TU CUENTA]",
   /**
-   * Proposed split, to confirm with the owner: selling is never limited, so
-   * a vendor is never cut off at a fair; the free plan is one small puesto,
-   * and Pro adds team size, more puestos, analysis and exports. Keep it in
-   * step with the plan limits once the app enforces them.
+   * Proposed split: selling is never limited, so a vendor is never cut off
+   * at a fair. The free plan is one puesto run by its owner alone (the owner
+   * chose this); Pro and the event pass add members with no cap, more
+   * puestos, advanced reports and exports. Keep it in step with the plan
+   * limits once the app enforces them.
    */
   planFeatures:
-    "El plan Gratis incluye vender sin límite de ventas, con o sin conexión, el catálogo con fotos, categorías y stock, el historial de ventas con anulaciones y devoluciones, y los reportes de hoy y de la semana, para un puesto con hasta dos personas: vos y una persona más de tu equipo. Pro y el pase de evento suman equipos más grandes, más de un puesto, reportes avanzados (cualquier período, comparación con el período anterior y ventas por vendedor) y la exportación de tus datos",
+    "El plan Gratis incluye vender sin límite de ventas, con o sin conexión, el catálogo con fotos, categorías y stock, el historial de ventas con anulaciones y devoluciones, y los reportes de hoy y de la semana, para un puesto que atendés solo vos. Pro y el pase de evento suman un equipo con todas las personas que necesites, más de un puesto, reportes avanzados (cualquier período, comparación con el período anterior y ventas por vendedor) y la exportación de tus datos",
   /** For confirmed participants of Productora Glitter festivals. */
   festivalAccessPeriod:
     "desde que se confirma tu participación hasta 14 días después de que termina el festival",
