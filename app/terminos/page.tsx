@@ -6,14 +6,25 @@ import {
   LegalSection,
 } from "@/components/templates/legal-page";
 import { PRIVACY_PATH } from "@/lib/legal/paths";
+import { formatBs } from "@/lib/money";
+import {
+  EVENT_PASS_DAYS,
+  EVENT_PASS_PRICE_CENTS,
+  PAID_PLANS_ENABLED,
+  PRO_MONTHLY_PRICE_CENTS,
+} from "@/lib/plans";
 
 // DRAFT, NEEDS A LAWYER'S REVIEW. Describes the service as the code works at
 // the time of writing (offline sales and sync, teams by invitation link,
-// public product photos, no payment processing, no fiscal invoices). The
-// operator's identity, pricing, governing law and courts, and how to delete
-// an account are placeholders in lib/legal/operator.ts. A lawyer should look
-// in particular at sections 9 (limitation of liability), 10 (termination)
-// and 12 (governing law), which are generic wording, not legal advice.
+// public product photos, no payment processing, no fiscal invoices). Section
+// 7 states the plans the owner chose (lib/plans.ts); the app does not charge
+// yet, and says so while PAID_PLANS_ENABLED is false. What each plan
+// includes, how plans are paid, the festival participants' Pro period,
+// governing law and courts, and how to delete an account are placeholders
+// in lib/legal/operator.ts. A lawyer should look in particular at sections 7
+// (prices, the 30-day notice of price changes, refunds), 9 (limitation of
+// liability), 10 (termination) and 12 (governing law), which are generic
+// wording, not legal advice.
 
 export const metadata: Metadata = {
   title: "Términos y condiciones · Billetera Ferial",
@@ -155,7 +166,42 @@ export default function TermsPage() {
           cumplimiento de tus obligaciones tributarias y comerciales es tuyo.
         </p>
         <p>
-          Costo del servicio: <Fill field="pricing" />.
+          Billetera Ferial tiene un plan <strong>Gratis</strong>, con las
+          funciones básicas, y dos formas de usar sus funciones avanzadas:
+        </p>
+        <ul>
+          <li>
+            <strong>Pro</strong>: {formatBs(PRO_MONTHLY_PRICE_CENTS, true)} por
+            mes.
+          </li>
+          <li>
+            <strong>Pase de evento</strong>:{" "}
+            {formatBs(EVENT_PASS_PRICE_CENTS, true)} por {EVENT_PASS_DAYS} días,
+            con las mismas funciones que Pro, para cuando vendés en una feria o
+            festival.
+          </li>
+          <li>
+            <strong>Participantes de festivales de Productora Glitter</strong>:
+            con tu participación confirmada, tenés Pro sin costo durante{" "}
+            <Fill field="festivalAccessPeriod" />.
+          </li>
+        </ul>
+        <p>
+          Qué incluye cada plan: <Fill field="planFeatures" />.
+        </p>
+        <p>
+          Cómo se paga: <Fill field="billingTerms" />.
+        </p>
+        {PAID_PLANS_ENABLED ? null : (
+          <p>
+            Por ahora el cobro no está habilitado: mientras tanto, todas las
+            funciones son gratuitas para todos.
+          </p>
+        )}
+        <p>
+          Si cambiamos los precios, te avisaremos con al menos 30 días de
+          anticipación. Lo que ya pagaste mantiene su precio hasta que termine
+          el período pagado.
         </p>
       </LegalSection>
 

@@ -93,7 +93,8 @@ staging, Production for production, and Development too if anyone runs
 
 4. **Before production:** the terms and privacy pages ship as a draft. Fill
    in every placeholder left in `lib/legal/operator.ts` (governing law and
-   courts, retention periods, Sentry retention, how to request deletion, pricing, minimum age,
+   courts, retention periods, Sentry retention, how to request deletion, what each plan includes, the festival
+   participants' Pro period, how plans are paid, minimum age,
    date), have a lawyer review `app/terminos/page.tsx` and
    `app/privacidad/page.tsx`, and merge that before the production deploy.
    While a placeholder is left, both pages show a "Borrador" notice. Staging

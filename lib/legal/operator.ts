@@ -54,10 +54,25 @@ export const legalOperator = {
   deletionRequest:
     "[CÓMO PEDIR EL ACCESO, LA CORRECCIÓN O LA ELIMINACIÓN DE TUS DATOS, O ELIMINAR TU CUENTA]",
   /**
-   * TODO(owner): whether the service is free or paid, and if paid, the
-   * prices, how they are charged and how to cancel.
+   * TODO(owner): which features the free plan has and which ones need Pro or
+   * the event pass. The prices themselves live in lib/plans.ts.
    */
-  pricing: "[SI EL SERVICIO ES GRATUITO O TIENE COSTO, Y CÓMO SE COBRA]",
+  planFeatures:
+    "[QUÉ INCLUYE EL PLAN GRATIS Y QUÉ FUNCIONES REQUIEREN PRO O EL PASE DE EVENTO]",
+  /**
+   * TODO(owner): how long a confirmed participant of a Productora Glitter
+   * festival gets Pro at no cost, e.g. "desde que se confirma tu
+   * participación hasta 14 días después de que termina el festival".
+   */
+  festivalAccessPeriod:
+    "[PERÍODO DE ACCESO PRO PARA PARTICIPANTES DE FESTIVALES]",
+  /**
+   * TODO(owner + lawyer): how Pro and the event pass are paid (e.g. QR in
+   * bolivianos), whether Pro renews on its own, how to cancel it, and
+   * whether payments are refunded.
+   */
+  billingTerms:
+    "[CÓMO SE PAGA, SI PRO SE RENUEVA SOLO, CÓMO CANCELARLO Y SI HAY REEMBOLSOS]",
   /**
    * TODO(owner + lawyer): the minimum age to use the service, if any.
    */
