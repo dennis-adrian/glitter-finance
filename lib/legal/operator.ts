@@ -8,6 +8,8 @@
 // Each value is plain Spanish text shown as is in the pages. Keep the vos
 // form in anything addressed to the user (tests/ui-copy-voice.test.ts).
 
+import { PRO_MAX_TEAM_MEMBERS } from "@/lib/plans";
+
 export const legalOperator = {
   /**
    * Whoever operates Billetera Ferial. Productora Glitter has no NIT; add it
@@ -56,12 +58,11 @@ export const legalOperator = {
   /**
    * Proposed split: selling is never limited, so a vendor is never cut off
    * at a fair. The free plan is one puesto run by its owner alone (the owner
-   * chose this); Pro and the event pass add members with no cap, more
-   * puestos, advanced reports and exports. Keep it in step with the plan
-   * limits once the app enforces them.
+   * chose this); Pro and the event pass allow a team of up to
+   * PRO_MAX_TEAM_MEMBERS (lib/plans.ts), more puestos, advanced reports and
+   * exports. Keep it in step with the plan limits once the app enforces them.
    */
-  planFeatures:
-    "El plan Gratis incluye vender sin límite de ventas, con o sin conexión, el catálogo con fotos, categorías y stock, el historial de ventas con anulaciones y devoluciones, y los reportes de hoy y de la semana, para un puesto que atendés solo vos. Pro y el pase de evento suman un equipo con todas las personas que necesites, más de un puesto, reportes avanzados (cualquier período, comparación con el período anterior y ventas por vendedor) y la exportación de tus datos",
+  planFeatures: `El plan Gratis incluye vender sin límite de ventas, con o sin conexión, el catálogo con fotos, categorías y stock, el historial de ventas con anulaciones y devoluciones, y los reportes de hoy y de la semana, para un puesto que atendés solo vos. Pro y el pase de evento te permiten tener un equipo de hasta ${PRO_MAX_TEAM_MEMBERS} personas, contándote a vos, más de un puesto, reportes avanzados (cualquier período, comparación con el período anterior y ventas por vendedor) y la exportación de tus datos`,
   /** For confirmed participants of Productora Glitter festivals. */
   festivalAccessPeriod:
     "desde que se confirma tu participación hasta 14 días después de que termina el festival",
