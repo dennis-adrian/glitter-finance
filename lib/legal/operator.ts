@@ -54,29 +54,30 @@ export const legalOperator = {
   deletionRequest:
     "[CÓMO PEDIR EL ACCESO, LA CORRECCIÓN O LA ELIMINACIÓN DE TUS DATOS, O ELIMINAR TU CUENTA]",
   /**
-   * TODO(owner): which features the free plan has and which ones need Pro or
-   * the event pass. The prices themselves live in lib/plans.ts.
+   * Proposed split, to confirm with the owner: selling is never limited, so
+   * a vendor is never cut off at a fair; the free plan is one small puesto,
+   * and Pro adds team size, more puestos, analysis and exports. Keep it in
+   * step with the plan limits once the app enforces them.
    */
   planFeatures:
-    "[QUÉ INCLUYE EL PLAN GRATIS Y QUÉ FUNCIONES REQUIEREN PRO O EL PASE DE EVENTO]",
-  /**
-   * TODO(owner): how long a confirmed participant of a Productora Glitter
-   * festival gets Pro at no cost, e.g. "desde que se confirma tu
-   * participación hasta 14 días después de que termina el festival".
-   */
+    "El plan Gratis incluye vender sin límite de ventas, con o sin conexión, el catálogo con fotos, categorías y stock, el historial de ventas con anulaciones y devoluciones, y los reportes de hoy y de la semana, para un puesto con hasta dos personas: vos y una persona más de tu equipo. Pro y el pase de evento suman equipos más grandes, más de un puesto, reportes avanzados (cualquier período, comparación con el período anterior y ventas por vendedor) y la exportación de tus datos",
+  /** For confirmed participants of Productora Glitter festivals. */
   festivalAccessPeriod:
-    "[PERÍODO DE ACCESO PRO PARA PARTICIPANTES DE FESTIVALES]",
+    "desde que se confirma tu participación hasta 14 días después de que termina el festival",
   /**
-   * TODO(owner + lawyer): how Pro and the event pass are paid (e.g. QR in
-   * bolivianos), whether Pro renews on its own, how to cancel it, and
-   * whether payments are refunded.
+   * Payment by QR in bolivianos, no auto-renewal (a QR payment cannot be
+   * charged again on its own), no refunds, access kept until the end of the
+   * paid period. TODO(lawyer): check "no refunds" against Bolivia's consumer
+   * protection law (Ley 453).
    */
   billingTerms:
-    "[CÓMO SE PAGA, SI PRO SE RENUEVA SOLO, CÓMO CANCELARLO Y SI HAY REEMBOLSOS]",
+    "Pagás con un código QR, en bolivianos. Pro dura un mes desde que se confirma tu pago y no se renueva solo: para seguir, pagás el mes siguiente. Si no lo renovás, al terminar el período pagado tu puesto vuelve al plan Gratis, sin perder tus datos. Los pagos no son reembolsables, pero lo que pagaste te da acceso hasta el final de su período",
   /**
-   * TODO(owner + lawyer): the minimum age to use the service, if any.
+   * The owner's choice is 16. TODO(lawyer): confirm it, and the parental
+   * permission under 18, for minors entering a contract in Bolivia.
    */
-  minimumAge: "[EDAD MÍNIMA PARA USAR EL SERVICIO]",
+  minimumAge:
+    "16 años. Si tenés menos de 18, necesitás el permiso de tu madre, padre o tutor",
   /** TODO(owner): the date the reviewed texts take effect, e.g. "1 de diciembre de 2026". */
   lastUpdated: "[FECHA DE ÚLTIMA ACTUALIZACIÓN]",
 } as const;

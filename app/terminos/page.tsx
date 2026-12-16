@@ -182,15 +182,15 @@ export default function TermsPage() {
           </li>
           <li>
             <strong>Participantes de festivales de Productora Glitter</strong>:
-            con tu participación confirmada, tenés Pro sin costo durante{" "}
+            con tu participación confirmada, tenés Pro sin costo{" "}
             <Fill field="festivalAccessPeriod" />.
           </li>
         </ul>
         <p>
-          Qué incluye cada plan: <Fill field="planFeatures" />.
+          <Fill field="planFeatures" />.
         </p>
         <p>
-          Cómo se paga: <Fill field="billingTerms" />.
+          <Fill field="billingTerms" />.
         </p>
         {PAID_PLANS_ENABLED ? null : (
           <p>
