@@ -8,6 +8,10 @@ import { BarRow } from "@/components/atoms/bar-row";
 import { MetricCard } from "@/components/atoms/metric-card";
 import { DateRangePicker } from "@/components/molecules/date-range-picker";
 import { SalesTrendChart } from "@/components/molecules/sales-trend-chart";
+import {
+  SellerFilter,
+  type SellerFilterProps,
+} from "@/components/molecules/seller-filter";
 import { Button } from "@/components/ui/button";
 import { filterSalesByBounds, resolveSalesRange } from "@/lib/dates";
 import { formatBs } from "@/lib/money";
@@ -18,6 +22,7 @@ import {
   computePaymentTotals,
   computeProductTotals,
   computeUserTotals,
+  salesCreditedToAny,
 } from "@/lib/sales";
 import {
   compareStockSeverity,
@@ -54,6 +59,11 @@ type ReportsScreenProps = {
   sales: Sale[];
   /** Shared with Sales and a seller's sales, so they all show the same range. */
   rangeState: SalesRangeState;
+  /**
+   * The sellers every figure here counts, shared with Ventas and saved on
+   * the device. Inventario actual is the puesto's, whoever sold.
+   */
+  sellerFilter: SellerFilterProps;
   products: Product[];
   stockByProduct: Map<string, number>;
   inventoryStockReady: boolean;
@@ -173,8 +183,9 @@ function ReportList({ rows, empty }: { rows: ReportListRow[]; empty: string }) {
 }
 
 export function ReportsScreen({
-  sales,
+  sales: allSales,
   rangeState,
+  sellerFilter,
   products,
   stockByProduct,
   inventoryStockReady,
@@ -193,6 +204,17 @@ export function ReportsScreen({
     scrollMemory.save(scrollRef.current?.scrollTop ?? 0);
     openSeller(userId);
   }
+
+  // Everything below counts only the chosen sellers' records: the range's
+  // figures, the trend and the window they are compared with.
+  const filteredSellers = sellerFilter.selected;
+  const sales = useMemo(
+    () =>
+      filteredSellers
+        ? salesCreditedToAny(allSales, filteredSellers)
+        : allSales,
+    [allSales, filteredSellers]
+  );
 
   // Computed once per change of the sales or the range, not on every tick
   // of `now` or toggle of the product list.
@@ -281,6 +303,7 @@ export function ReportsScreen({
         setCustomStart={rangeState.setCustomStart}
         setCustomEnd={rangeState.setCustomEnd}
       />
+      <SellerFilter {...sellerFilter} />
 
       <section className="rounded-3xl bg-card p-5 ring-1 ring-foreground/10">
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
@@ -470,7 +493,8 @@ export function ReportsScreen({
           <section className="rounded-3xl bg-card p-5 ring-1 ring-foreground/10 lg:col-span-2">
             <h2 className="mb-1.5 text-base font-bold">Inventario actual</h2>
             <p className="mb-2.5 text-sm text-muted-foreground">
-              Stock actual, sin importar el período elegido.
+              Stock actual del puesto, sin importar el período ni los vendedores
+              elegidos.
               {oversoldCount
                 ? ` ${countLabel(oversoldCount, "producto", "productos")} con sobreventa.`
                 : ""}

@@ -9,6 +9,10 @@ import { DateRangePicker } from "@/components/molecules/date-range-picker";
 import { EmptyState } from "@/components/molecules/empty-state";
 import { SaleActionDialog } from "@/components/molecules/sale-action-dialog";
 import { SaleRow } from "@/components/molecules/sale-row";
+import {
+  SellerFilter,
+  type SellerFilterProps,
+} from "@/components/molecules/seller-filter";
 import { Button } from "@/components/ui/button";
 import {
   Drawer,
@@ -28,6 +32,7 @@ import {
   computeSellerTotal,
   indexSales,
   salesCreditedTo,
+  salesCreditedToAny,
   type UserTotal,
 } from "@/lib/sales";
 import type { ScrollMemory } from "@/lib/scroll-memory";
@@ -80,6 +85,11 @@ type SalesScreenProps = {
    * seller's card instead of Ingresos. Absent on Ventas.
    */
   seller?: SalesScreenSeller;
+  /**
+   * The sellers Ventas shows, shared with Reportes and saved on the device.
+   * A seller's sales (`seller`) ignore it.
+   */
+  sellerFilter?: SellerFilterProps;
 };
 
 /**
@@ -194,6 +204,7 @@ export function SalesScreen({
   voidSale,
   refundSale,
   seller,
+  sellerFilter,
 }: SalesScreenProps) {
   const isDesktop = useMediaQuery(DESKTOP_QUERY);
   const listScrollRef = useRef<HTMLDivElement>(null);
@@ -216,10 +227,15 @@ export function SalesScreen({
   );
   const sellerId = seller?.userId ?? null;
   const sellerName = seller?.name ?? "";
+  const filteredSellers = seller ? null : (sellerFilter?.selected ?? null);
   const salesInRange = useMemo(
     () =>
-      sellerId === null ? rangeSales : salesCreditedTo(rangeSales, sellerId),
-    [rangeSales, sellerId]
+      sellerId !== null
+        ? salesCreditedTo(rangeSales, sellerId)
+        : filteredSellers
+          ? salesCreditedToAny(rangeSales, filteredSellers)
+          : rangeSales,
+    [rangeSales, sellerId, filteredSellers]
   );
   const metrics = useMemo(() => computeMetrics(salesInRange), [salesInRange]);
   const sellerSummary = useMemo(
@@ -318,6 +334,7 @@ export function SalesScreen({
           setCustomStart={rangeState.setCustomStart}
           setCustomEnd={rangeState.setCustomEnd}
         />
+        {!seller && sellerFilter ? <SellerFilter {...sellerFilter} /> : null}
 
         {sellerSummary ? (
           <SellerIncomeCard
@@ -410,7 +427,9 @@ export function SalesScreen({
             body={
               seller
                 ? "Probá con otras fechas."
-                : "Probá con otras fechas o registrá una venta desde Vender."
+                : filteredSellers
+                  ? "Probá con otras fechas o con otros vendedores."
+                  : "Probá con otras fechas o registrá una venta desde Vender."
             }
           />
         )}

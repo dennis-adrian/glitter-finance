@@ -467,6 +467,53 @@ export function salesCreditedTo(
 }
 
 /**
+ * salesCreditedTo for several sellers at once: the records Ventas and
+ * Reportes keep while the seller filter is on.
+ */
+export function salesCreditedToAny<T extends Sale>(
+  sales: readonly T[],
+  userIds: ReadonlySet<string>
+): T[] {
+  return sales.filter((sale) => userIds.has(creditedSeller(sale).userId));
+}
+
+export type SellerOption = { userId: string; name: string };
+
+/**
+ * Who the seller filter offers, by name: the puesto's members, under their
+ * current names, and whoever else the loaded records credit (someone who
+ * left the puesto), under the name on their newest record.
+ */
+export function sellerOptions(
+  members: readonly { userId: string; displayName: string }[],
+  sales: readonly Sale[]
+): SellerOption[] {
+  const names = new Map<string, string>();
+  for (const member of members) {
+    names.set(member.userId, member.displayName);
+  }
+  const former = new Map<string, { time: number; name: string }>();
+  for (const sale of sales) {
+    const seller = creditedSeller(sale);
+    if (names.has(seller.userId)) continue;
+    const time = Date.parse(sale.createdAt);
+    const newest = former.get(seller.userId);
+    if (!newest || time > newest.time) {
+      former.set(seller.userId, { time, name: seller.userName });
+    }
+  }
+  for (const [userId, { name }] of former) {
+    names.set(userId, name);
+  }
+  return [...names]
+    .map(([userId, name]) => ({ userId, name }))
+    .sort(
+      (a, b) =>
+        a.name.localeCompare(b.name, "es") || a.userId.localeCompare(b.userId)
+    );
+}
+
+/**
  * `userId`'s row of computeUserTotals(sales), or a zero row named
  * `fallbackName` when nothing in `sales` counts for them.
  */

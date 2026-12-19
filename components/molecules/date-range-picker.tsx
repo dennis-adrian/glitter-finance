@@ -13,6 +13,13 @@ const ranges: { value: ReportRange; label: string }[] = [
   { value: "custom", label: "Rango" },
 ];
 
+// iOS Safari sizes a native date field to the widest date it could show,
+// whatever width it is given, which pushed the pair wider than the screen.
+// Without the native appearance it takes its column's width like any input;
+// its text then needs the height and alignment set by hand.
+const dateInputClass =
+  "block h-11 max-w-full min-w-0 appearance-none rounded-xl [&::-webkit-date-and-time-value]:text-left";
+
 type DateRangePickerProps = {
   range: ReportRange;
   customStart: string;
@@ -46,22 +53,22 @@ export function DateRangePicker({
       {range === "custom" ? (
         <div className="mb-4">
           <div className="grid grid-cols-2 gap-2.5">
-            <Label className="grid gap-1.5 text-xs font-bold text-muted-foreground">
+            <Label className="grid min-w-0 gap-1.5 text-xs font-bold text-muted-foreground">
               Desde
               <Input
                 type="date"
                 value={customStart}
                 onChange={(event) => setCustomStart(event.target.value)}
-                className="h-11 rounded-xl"
+                className={dateInputClass}
               />
             </Label>
-            <Label className="grid gap-1.5 text-xs font-bold text-muted-foreground">
+            <Label className="grid min-w-0 gap-1.5 text-xs font-bold text-muted-foreground">
               Hasta
               <Input
                 type="date"
                 value={customEnd}
                 onChange={(event) => setCustomEnd(event.target.value)}
-                className="h-11 rounded-xl"
+                className={dateInputClass}
               />
             </Label>
           </div>
