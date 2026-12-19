@@ -64,6 +64,7 @@ import {
 } from "@/lib/products";
 import {
   creditedSellerName,
+  sellerOptions,
   saleNetCents,
   sortSalesNewestFirst,
 } from "@/lib/sales";
@@ -95,6 +96,11 @@ import {
   type ProductWrite,
 } from "@/lib/product-editor-sessions";
 import { createScrollMemory } from "@/lib/scroll-memory";
+import {
+  activeSellerIds,
+  toggleSeller,
+  useSellerFilter,
+} from "@/lib/seller-filter";
 import { usePosStore } from "@/lib/store";
 import { useSalesRangeState } from "@/lib/use-sales-range";
 import type {
@@ -453,6 +459,20 @@ export function GlitterPosApp({
     [inventoryMovements, sales, stockOpening]
   );
   const activeTenantId = tenantContext.tenant?.id ?? null;
+  // The sellers Ventas and Reportes show: one choice for both, like the
+  // range, and saved on the device so a reload keeps it.
+  const { sellerIds: savedSellerIds, setSellerIds } =
+    useSellerFilter(activeTenantId);
+  const sellerFilter = useMemo(() => {
+    const options = sellerOptions(membersForNames, sales);
+    return {
+      options,
+      selected: activeSellerIds(savedSellerIds, options),
+      toggle: (userId: string) =>
+        setSellerIds(toggleSeller(savedSellerIds, userId)),
+      clear: () => setSellerIds([]),
+    };
+  }, [membersForNames, sales, savedSellerIds, setSellerIds]);
 
   // This only mounts once the local data is ready for the signed-in identity
   // (PowerSyncProvider), after any teardown that deleted the previous
@@ -1756,6 +1776,7 @@ export function GlitterPosApp({
       key="sales"
       sales={sales}
       rangeState={salesRange}
+      sellerFilter={sellerFilter}
       scrollMemory={salesScrollMemory}
       selectedSaleId={view === "saleDetail" ? (route.id ?? null) : null}
       openSale={(saleId) =>
@@ -1821,6 +1842,7 @@ export function GlitterPosApp({
       <ReportsScreen
         sales={sales}
         rangeState={salesRange}
+        sellerFilter={sellerFilter}
         products={activeProducts}
         stockByProduct={stockByProduct}
         inventoryStockReady={inventoryStockReady}

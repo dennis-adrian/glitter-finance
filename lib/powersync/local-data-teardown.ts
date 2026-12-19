@@ -4,6 +4,7 @@ import type { AbstractPowerSyncDatabase } from "@powersync/web";
 import { BROWSER_DRAFT_CART_KEY } from "@/lib/browser-draft-cart";
 import { clearLegacyDraftCartStorage } from "@/lib/powersync/draft-cart";
 import { pendingUploadsBlockerMessage } from "@/lib/powersync/local-data-gate";
+import { resetSellerFilter, SELLER_FILTER_KEY } from "@/lib/seller-filter";
 import { resetReportedClientFailures } from "@/lib/observability/report-client-failure";
 import { resetReportedSyncFailures } from "@/lib/observability/report-sync-failure";
 import {
@@ -261,6 +262,7 @@ function clearBrowserLocalData() {
       storage.removeItem(key);
     }
     storage.removeItem(BROWSER_DRAFT_CART_KEY);
+    storage.removeItem(SELLER_FILTER_KEY);
     storage.removeItem(localDataIdentityKey);
   } catch (error) {
     throw new LocalDataTeardownError(
@@ -288,6 +290,7 @@ export function onLocalDataEvent(event: LocalDataEvent, listener: () => void) {
 
 function clearInMemoryLocalData() {
   usePosStore.getState().clearLocalData();
+  resetSellerFilter();
   emitLocalDataEvent("cleared");
 }
 
