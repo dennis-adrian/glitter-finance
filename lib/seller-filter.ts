@@ -107,6 +107,22 @@ function subscribe(listener: () => void) {
   };
 }
 
+/** The choice in effect for this puesto: the saved one, or the unsaved. */
+export function currentSellerFilter(tenantId: string | null) {
+  return parseSellerFilter(readRaw(), tenantId);
+}
+
+/**
+ * Drops the choice held in memory and tells the screens showing it. The
+ * local data teardown calls this after removing the saved one: the page may
+ * not reload afterwards, and where storage is blocked the choice only ever
+ * lived here.
+ */
+export function resetSellerFilter() {
+  unsaved = null;
+  for (const listener of listeners) listener();
+}
+
 export function saveSellerFilter(tenantId: string, sellerIds: string[]) {
   writeRaw(sellerIds.length ? JSON.stringify({ tenantId, sellerIds }) : null);
 }

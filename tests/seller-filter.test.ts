@@ -8,7 +8,9 @@ import {
 } from "@/lib/sales";
 import {
   activeSellerIds,
+  currentSellerFilter,
   parseSellerFilter,
+  resetSellerFilter,
   saveSellerFilter,
   SELLER_FILTER_KEY,
   toggleSeller,
@@ -148,4 +150,30 @@ test("an unreadable saved choice counts as no filter", () => {
     ),
     ["ana"]
   );
+});
+
+// Last: once storage fails, the module stops reading it for good.
+test("a teardown drops a choice that blocked storage kept in memory", () => {
+  const previousWindow = (globalThis as { window?: unknown }).window;
+  (globalThis as { window?: unknown }).window = {
+    localStorage: {
+      getItem: () => null,
+      setItem: () => {
+        throw new Error("blocked");
+      },
+      removeItem: () => {},
+    },
+  };
+  const warn = console.warn;
+  console.warn = () => {};
+  try {
+    saveSellerFilter("tenant-a", ["ana"]);
+    assert.deepEqual(currentSellerFilter("tenant-a"), ["ana"]);
+
+    resetSellerFilter();
+    assert.deepEqual(currentSellerFilter("tenant-a"), []);
+  } finally {
+    console.warn = warn;
+    (globalThis as { window?: unknown }).window = previousWindow;
+  }
 });
