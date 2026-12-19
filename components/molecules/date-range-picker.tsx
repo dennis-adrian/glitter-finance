@@ -15,10 +15,11 @@ const ranges: { value: ReportRange; label: string }[] = [
 
 // iOS Safari sizes a native date field to the widest date it could show,
 // whatever width it is given, which pushed the pair wider than the screen.
-// Without the native appearance it takes its column's width like any input;
-// its text then needs the height and alignment set by hand.
+// Without the native appearance it takes its column's width like any input.
+// Its display stays the browser's own (a centering flex box), and the value,
+// which iOS centers, is put back on the left.
 const dateInputClass =
-  "block h-11 max-w-full min-w-0 appearance-none rounded-xl [&::-webkit-date-and-time-value]:text-left";
+  "h-11 max-w-full min-w-0 appearance-none rounded-xl [&::-webkit-date-and-time-value]:text-left";
 
 type DateRangePickerProps = {
   range: ReportRange;
